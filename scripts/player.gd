@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+@export var health := 5
+
 @export var speed := 8.0
 @export var fire_delay := 0.2
 @export var bullet_scene: PackedScene
@@ -10,6 +12,8 @@ extends CharacterBody3D
 
 var cooldown := 0.0
 
+func _ready() -> void:
+	add_to_group("player")
 
 func _physics_process(delta: float) -> void:
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -37,3 +41,9 @@ func shoot() -> void:
 	var bullet := bullet_scene.instantiate() as Node3D
 	get_parent().add_child(bullet)
 	bullet.global_transform = muzzle.global_transform
+
+func take_damage(amount: int) -> void:
+	health -= amount
+	print("Player health: ", health)
+	if health <= 0:
+		get_tree().reload_current_scene()

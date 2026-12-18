@@ -1,0 +1,48 @@
+extends CharacterBody3D
+
+@export var speed := 4.0
+@export var health := 3
+@export var damage := 1
+@export var attack_range := 1.6
+@export var attack_delay := 1.0
+
+var player
+var cooldown := 0.0
+
+@onready var mesh: MeshInstance3D = $MeshInstance3D
+
+var material := StandardMaterial3D.new()
+var base_color := Color(0.8, 0.1, 0.1)
+
+
+func _ready() -> void:
+	player = get_tree().get_first_node_in_group("player")
+	material.albedo_color = base_color
+	mesh.material_override = material
+
+
+func _physics_process(delta: float) -> void:
+	if player == null:
+		return
+
+	var to_player: Vector3 = player.global_position - global_position
+	to_player.y = 0.0
+
+	cooldown -= delta
+	if to_player.length() > attack_range:
+		velocity = to_player.normalized() * speed
+	else:
+		velocity = Vector3.ZERO
+		if cooldown <= 0.0:
+			cooldown = attack_delay
+			player.take_damage(damage)
+
+	move_and_slide()
+
+
+func take_damage(amount: int) -> void:
+	health -= amount
+	material.albedo_color = Color.WHITE
+	create_tween().tween_property(material, "albedo_color", base_color, 0.15)
+	if health <= 0:
+		queue_free()

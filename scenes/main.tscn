@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/target_dummy.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://b7obnrc8l0pnm" path="res://scenes/enemy.tscn" id="3_sugp2"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -39,3 +40,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="TargetDummy" parent="." unique_id=467455261 instance=ExtResource("2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -8)
+
+[node name="Enemy" parent="." unique_id=372783185 instance=ExtResource("3_sugp2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -10)
