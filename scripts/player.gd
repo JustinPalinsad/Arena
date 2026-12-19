@@ -11,6 +11,10 @@ extends CharacterBody3D
 @onready var model: Node3D = $Model
 @onready var muzzle: Marker3D = $Model/Muzzle
 @onready var camera: Camera3D = $Camera3D
+@onready var hurt_sound: AudioStreamPlayer = $HurtSound
+
+
+@onready var shoot_sound: AudioStreamPlayer = $ShootSound
 
 @export var dash_speed := 25.0
 @export var dash_time := 0.15
@@ -59,12 +63,15 @@ func aim_at_mouse() -> void:
 
 
 func shoot() -> void:
+	shoot_sound.pitch_scale = randf_range(0.9, 1.1)
+	shoot_sound.play()
 	var bullet := bullet_scene.instantiate() as Node3D
 	bullet.set("damage", bullet_damage)
 	get_parent().add_child(bullet)
 	bullet.global_transform = muzzle.global_transform
 
 func take_damage(amount: int) -> void:
+	hurt_sound.play()
 	health -= amount
 	print("Player health: ", health)
 	if health <= 0:

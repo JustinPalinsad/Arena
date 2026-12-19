@@ -5,11 +5,14 @@ extends CharacterBody3D
 @export var damage := 1
 @export var attack_range := 1.6
 @export var attack_delay := 1.0
+@export var death_sound: AudioStream = preload("res://assets/audio/explosionCrunch_002.ogg")
 
 var player
 var cooldown := 0.0
 
 @onready var mesh: MeshInstance3D = $MeshInstance3D
+
+
 
 var material := StandardMaterial3D.new()
 
@@ -47,4 +50,14 @@ func take_damage(amount: int) -> void:
 	material.albedo_color = Color.WHITE
 	create_tween().tween_property(material, "albedo_color", base_color, 0.15)
 	if health <= 0:
+		play_death_sound()
 		queue_free()
+
+func play_death_sound() -> void:
+	var sound := AudioStreamPlayer.new()
+	sound.stream = death_sound
+	sound.volume_db = -8.0
+	sound.pitch_scale = randf_range(0.9, 1.1)
+	get_parent().add_child(sound)
+	sound.finished.connect(sound.queue_free)
+	sound.play()
