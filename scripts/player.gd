@@ -6,6 +6,8 @@ extends CharacterBody3D
 @export var fire_delay := 0.2
 @export var bullet_scene: PackedScene
 
+@export var bullet_damage := 1
+
 @onready var model: Node3D = $Model
 @onready var muzzle: Marker3D = $Model/Muzzle
 @onready var camera: Camera3D = $Camera3D
@@ -24,7 +26,7 @@ func _physics_process(delta: float) -> void:
 
 	cooldown -= delta
 	if Input.is_action_pressed("shoot") and cooldown <= 0.0:
-		cooldown = fire_delay
+		cooldown = max(fire_delay, 0.05)
 		shoot()
 
 
@@ -39,6 +41,7 @@ func aim_at_mouse() -> void:
 
 func shoot() -> void:
 	var bullet := bullet_scene.instantiate() as Node3D
+	bullet.set("damage", bullet_damage)
 	get_parent().add_child(bullet)
 	bullet.global_transform = muzzle.global_transform
 

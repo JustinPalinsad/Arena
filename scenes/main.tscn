@@ -3,6 +3,11 @@
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/target_dummy.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://b7obnrc8l0pnm" path="res://scenes/enemy.tscn" id="3_sugp2"]
+[ext_resource type="Script" uid="uid://btbk46x1lbosb" path="res://scripts/spawner.gd" id="4_jyhfs"]
+[ext_resource type="Script" uid="uid://cmarvf1y6n42b" path="res://scripts/hud.gd" id="5_tbgi4"]
+[ext_resource type="Script" uid="uid://bolyxf2vpcfm4" path="res://scripts/upgrade_menu.gd" id="6_tefeu"]
+[ext_resource type="PackedScene" uid="uid://dsgteakceor4y" path="res://scenes/enemy_tank.tscn" id="6_tipki"]
+[ext_resource type="PackedScene" uid="uid://k0traxem17fu" path="res://scenes/enemy_fast.tscn" id="7_o6xl0"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -16,6 +21,9 @@ size = Vector3(40, 1, 40)
 
 [sub_resource type="BoxMesh" id="BoxMesh_1"]
 size = Vector3(40, 1, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_676tq"]
+size = Vector3(40, 1, 1)
 
 [node name="Main" type="Node3D" unique_id=697457091]
 
@@ -43,3 +51,48 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -8)
 
 [node name="Enemy" parent="." unique_id=372783185 instance=ExtResource("3_sugp2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -10)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1477018152]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=214043564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22423315, 21)
+shape = SubResource("BoxShape3D_676tq")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=1285040659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22423315, -21)
+shape = SubResource("BoxShape3D_676tq")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D" unique_id=486404417]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 21, 0.22423315, 0)
+shape = SubResource("BoxShape3D_676tq")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D" unique_id=192921506]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 21, 0.22423315, 0)
+shape = SubResource("BoxShape3D_676tq")
+
+[node name="Spawner" type="Node3D" parent="." unique_id=335785929]
+script = ExtResource("4_jyhfs")
+enemy_scenes = Array[PackedScene]([ExtResource("3_sugp2"), ExtResource("7_o6xl0"), ExtResource("6_tipki")])
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=362579516]
+script = ExtResource("5_tbgi4")
+
+[node name="Label" type="Label" parent="HUD" unique_id=2011042981]
+offset_right = 379.0
+offset_bottom = 45.0
+theme_override_font_sizes/font_size = 32
+
+[node name="UpgradeMenu" type="CanvasLayer" parent="." unique_id=439025647]
+process_mode = 3
+script = ExtResource("6_tefeu")
+
+[node name="CenterContainer" type="CenterContainer" parent="UpgradeMenu" unique_id=1799336298]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UpgradeMenu/CenterContainer" unique_id=1968612983]
+layout_mode = 2
+theme_override_constants/separation = 20

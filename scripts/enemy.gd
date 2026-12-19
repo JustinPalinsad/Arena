@@ -12,10 +12,12 @@ var cooldown := 0.0
 @onready var mesh: MeshInstance3D = $MeshInstance3D
 
 var material := StandardMaterial3D.new()
-var base_color := Color(0.8, 0.1, 0.1)
+
+@export var base_color := Color(0.8, 0.1, 0.1)
 
 
 func _ready() -> void:
+	add_to_group("enemies")
 	player = get_tree().get_first_node_in_group("player")
 	material.albedo_color = base_color
 	mesh.material_override = material
