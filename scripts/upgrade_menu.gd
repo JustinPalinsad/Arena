@@ -5,6 +5,7 @@ var upgrades := [
 	{"name": "More damage", "stat": "bullet_damage", "change": 1},
 	{"name": "Faster move", "stat": "speed", "change": 1.0},
 	{"name": "More health", "stat": "health", "change": 2},
+	{"name": "Quicker dash", "stat": "dash_cooldown", "change": -0.15},
 ]
 
 @onready var box: HBoxContainer = $CenterContainer/HBoxContainer

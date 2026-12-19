@@ -12,6 +12,14 @@ extends CharacterBody3D
 @onready var muzzle: Marker3D = $Model/Muzzle
 @onready var camera: Camera3D = $Camera3D
 
+@export var dash_speed := 25.0
+@export var dash_time := 0.15
+@export var dash_cooldown := 1.0
+
+var dash_left := 0.0
+var dash_wait := 0.0
+var dash_dir := Vector3.ZERO
+
 var cooldown := 0.0
 
 func _ready() -> void:
@@ -19,7 +27,18 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	velocity = Vector3(input.x, 0.0, input.y) * speed
+
+	dash_wait -= delta
+	if Input.is_action_just_pressed("dash") and dash_wait <= 0.0 and input != Vector2.ZERO:
+		dash_left = dash_time
+		dash_wait = dash_cooldown
+		dash_dir = Vector3(input.x, 0.0, input.y).normalized()
+
+	if dash_left > 0.0:
+		dash_left -= delta
+		velocity = dash_dir * dash_speed
+	else:
+		velocity = Vector3(input.x, 0.0, input.y) * speed
 	move_and_slide()
 
 	aim_at_mouse()
