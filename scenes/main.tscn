@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cii34kjb00dsh"]
 
-[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://h6p4vryq210k" path="res://scenes/player.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/target_dummy.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://b7obnrc8l0pnm" path="res://scenes/enemy.tscn" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://btbk46x1lbosb" path="res://scripts/spawner.gd" id="4_jyhfs"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://bolyxf2vpcfm4" path="res://scripts/upgrade_menu.gd" id="6_tefeu"]
 [ext_resource type="PackedScene" uid="uid://dsgteakceor4y" path="res://scenes/enemy_tank.tscn" id="6_tipki"]
 [ext_resource type="PackedScene" uid="uid://k0traxem17fu" path="res://scenes/enemy_fast.tscn" id="7_o6xl0"]
+[ext_resource type="Script" uid="uid://c2qlp5m00psoi" path="res://scripts/game_over.gd" id="9_85g3d"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -96,3 +97,23 @@ grow_vertical = 2
 [node name="HBoxContainer" type="HBoxContainer" parent="UpgradeMenu/CenterContainer" unique_id=1968612983]
 layout_mode = 2
 theme_override_constants/separation = 20
+
+[node name="GameOver" type="CanvasLayer" parent="." unique_id=1498688869]
+process_mode = 3
+script = ExtResource("9_85g3d")
+
+[node name="CenterContainer" type="CenterContainer" parent="GameOver" unique_id=1912327879]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOver/CenterContainer" unique_id=1346061832]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="GameOver/CenterContainer/VBoxContainer" unique_id=1274392093]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="GameOver/CenterContainer/VBoxContainer" unique_id=1967620224]
+layout_mode = 2

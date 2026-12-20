@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+signal died
+
 @export var health := 5
 
 @export var speed := 8.0
@@ -26,8 +28,15 @@ var dash_dir := Vector3.ZERO
 
 var cooldown := 0.0
 
+var shake := 0.0
+
 func _ready() -> void:
 	add_to_group("player")
+
+func _process(delta: float) -> void:
+	shake = move_toward(shake, 0.0, delta * 2.0)
+	camera.h_offset = randf_range(-1.0, 1.0) * shake
+	camera.v_offset = randf_range(-1.0, 1.0) * shake
 
 func _physics_process(delta: float) -> void:
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -71,8 +80,10 @@ func shoot() -> void:
 	bullet.global_transform = muzzle.global_transform
 
 func take_damage(amount: int) -> void:
+	shake = 0.4
 	hurt_sound.play()
 	health -= amount
 	print("Player health: ", health)
 	if health <= 0:
-		get_tree().reload_current_scene()
+			if health <= 0: 
+				died.emit()
