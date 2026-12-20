@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dsgteakceor4y" path="res://scenes/enemy_tank.tscn" id="6_tipki"]
 [ext_resource type="PackedScene" uid="uid://k0traxem17fu" path="res://scenes/enemy_fast.tscn" id="7_o6xl0"]
 [ext_resource type="Script" uid="uid://c2qlp5m00psoi" path="res://scripts/game_over.gd" id="9_85g3d"]
+[ext_resource type="Script" uid="uid://boeai4gn7xhcs" path="res://scripts/pause_menu.gd" id="10_choun"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -68,7 +69,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 21, 
 shape = SubResource("BoxShape3D_676tq")
 
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D" unique_id=192921506]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 21, 0.22423315, 0)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -21, 0.22423315, 0)
 shape = SubResource("BoxShape3D_676tq")
 
 [node name="Spawner" type="Node3D" parent="." unique_id=335785929]
@@ -116,4 +117,27 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Button" type="Button" parent="GameOver/CenterContainer/VBoxContainer" unique_id=1967620224]
+layout_mode = 2
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1578838978]
+process_mode = 3
+script = ExtResource("10_choun")
+
+[node name="CenterContainer" type="CenterContainer" parent="PauseMenu" unique_id=1665356902]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu/CenterContainer" unique_id=1235911127]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=324985536]
+layout_mode = 2
+
+[node name="ResumeButton" type="Button" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=347326333]
+layout_mode = 2
+
+[node name="TitleButton" type="Button" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=1364968213]
 layout_mode = 2

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://ncfguaq2d2bh"]
+
+[ext_resource type="Script" uid="uid://b2j2tbdybu4gf" path="res://scripts/title.gd" id="1_4ignj"]
+
+[node name="Title" type="Control" unique_id=691197511]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4ignj")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1510379364]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1255889496]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1214384768]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "AARENA"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=543846057]
+custom_minimum_size = Vector2(200, 60)
+layout_mode = 2
+text = "START"

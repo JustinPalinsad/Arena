@@ -3,14 +3,11 @@
 [ext_resource type="Script" uid="uid://b46w11t8lf2r7" path="res://scripts/player.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="2"]
 [ext_resource type="AudioStream" uid="uid://ce6i146o4un8v" path="res://assets/audio/laserSmall_003.ogg" id="3_qhqgy"]
+[ext_resource type="PackedScene" uid="uid://dgaoaho5frr4s" path="res://assets/models/alien.glb" id="3_qlg0r"]
 [ext_resource type="AudioStream" uid="uid://b4k2ok3nof512" path="res://assets/audio/impactMetal_004.ogg" id="4_dqkch"]
+[ext_resource type="PackedScene" uid="uid://d1nsgrflshc8v" path="res://assets/models/blaster-a.glb" id="4_tuyoq"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_1"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_1"]
-size = Vector3(0.3, 0.3, 0.8)
 
 [node name="Player" type="CharacterBody3D" unique_id=1967359351]
 collision_layer = 2
@@ -22,15 +19,14 @@ shape = SubResource("CapsuleShape3D_1")
 
 [node name="Model" type="Node3D" parent="." unique_id=1600349877]
 
-[node name="Body" type="MeshInstance3D" parent="Model" unique_id=741596635]
-mesh = SubResource("CapsuleMesh_1")
-
-[node name="Gun" type="MeshInstance3D" parent="Model" unique_id=1028797638]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.7)
-mesh = SubResource("BoxMesh_1")
+[node name="alien2" parent="Model" unique_id=269687969 instance=ExtResource("3_qlg0r")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -4, -1, -3)
 
 [node name="Muzzle" type="Marker3D" parent="Model" unique_id=1399486261]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -1.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3210059, -0.015256569, -1.2763705)
+
+[node name="blaster-a2" parent="Model" unique_id=990302522 instance=ExtResource("4_tuyoq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30305308, -0.0863716, -0.78687286)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=172283234]
 transform = Transform3D(1, 0, 0, 0, 0.54463905, 0.83867055, 0, -0.83867055, 0.54463905, 0, 14, 9)
