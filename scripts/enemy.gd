@@ -10,8 +10,7 @@ extends CharacterBody3D
 var player
 var cooldown := 0.0
 
-@onready var mesh: MeshInstance3D = $MeshInstance3D
-
+var flash_material := StandardMaterial3D.new()
 
 
 var material := StandardMaterial3D.new()
@@ -22,8 +21,7 @@ var material := StandardMaterial3D.new()
 func _ready() -> void:
 	add_to_group("enemies")
 	player = get_tree().get_first_node_in_group("player")
-	material.albedo_color = base_color
-	mesh.material_override = material
+	flash_material.albedo_color = Color.WHITE
 
 
 func _physics_process(delta: float) -> void:
@@ -41,17 +39,26 @@ func _physics_process(delta: float) -> void:
 		if cooldown <= 0.0:
 			cooldown = attack_delay
 			player.take_damage(damage)
+	
+	if to_player.length() > 0.1:
+		look_at(global_position + to_player)
 
 	move_and_slide()
 
 
 func take_damage(amount: int) -> void:
 	health -= amount
-	material.albedo_color = Color.WHITE
-	create_tween().tween_property(material, "albedo_color", base_color, 0.15)
 	if health <= 0:
 		play_death_sound()
 		queue_free()
+		return
+	set_flash(flash_material)
+	create_tween().tween_callback(set_flash.bind(null)).set_delay(0.1)
+
+
+func set_flash(material: Material) -> void:
+	for mesh in find_children("*", "MeshInstance3D"):
+		mesh.material_override = material
 
 func play_death_sound() -> void:
 	var sound := AudioStreamPlayer.new()
