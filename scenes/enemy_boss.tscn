@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/boss.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/craft_racer.glb" id="2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(7.5, 4.5, 12)
+
+[node name="Enemy" type="CharacterBody3D"]
+collision_layer = 4
+script = ExtResource("1")
+speed = 2.5
+health = 40
+damage = 2
+attack_range = 4.0
+attack_delay = 1.5
+points = 500
+tint = Color(0.6, 0.05, 0.05, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1626, 2.25, 0.7924)
+shape = SubResource("BoxShape3D_1")
+
+[node name="Model" parent="." instance=ExtResource("2")]
+transform = Transform3D(-6, 0, 0, 0, 6, 0, 0, 0, -6, 12.1693, -0.8967, 9.8744)

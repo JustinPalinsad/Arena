@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://b2fd436ovul4y" path="res://assets/models/rock.glb" id="1"]
+[ext_resource type="PackedScene" uid="uid://bdgaiagys1m1l" path="res://assets/models/rock_largeA.glb" id="2"]
+[ext_resource type="PackedScene" uid="uid://pgagk2jaflgp" path="res://assets/models/rock_largeB.glb" id="3"]
+[ext_resource type="PackedScene" uid="uid://iciv1lke532w" path="res://assets/models/rock_crystals.glb" id="4"]
+[ext_resource type="PackedScene" uid="uid://dqpgejomaa7qo" path="res://assets/models/rock_crystalsLargeA.glb" id="5"]
+[ext_resource type="PackedScene" uid="uid://1gyh7wqddpf0" path="res://assets/models/rock_crystalsLargeB.glb" id="6"]
+
+[node name="RockLibrary" type="Node3D"]
+
+[node name="Rock" parent="." instance=ExtResource("1")]
+
+[node name="RockLargeA" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+
+[node name="RockLargeB" parent="." instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="RockCrystals" parent="." instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 0)
+
+[node name="RockCrystalsLargeA" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
+
+[node name="RockCrystalsLargeB" parent="." instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)

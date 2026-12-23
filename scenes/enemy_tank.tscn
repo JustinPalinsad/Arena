@@ -11,6 +11,7 @@ collision_layer = 4
 script = ExtResource("1_shm6i")
 speed = 2.0
 health = 8
+points = 40
 base_color = Color(0.7094397, 0.31596196, 0.92014766, 1)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1594676717]

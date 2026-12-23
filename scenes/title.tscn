@@ -2,7 +2,18 @@
 
 [ext_resource type="Script" uid="uid://b2j2tbdybu4gf" path="res://scripts/title.gd" id="1_4ignj"]
 
-[node name="Title" type="Control" unique_id=691197511]
+[sub_resource type="Gradient" id="Gradient_1"]
+colors = PackedColorArray(0.13, 0.2, 0.38, 1, 0.02, 0.03, 0.08, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1"]
+gradient = SubResource("Gradient_1")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Title" type="Control" unique_id=90486875]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,7 +22,17 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_4ignj")
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1510379364]
+[node name="Background" type="TextureRect" parent="." unique_id=1388511532]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_1")
+expand_mode = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=104734789]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,17 +40,56 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1255889496]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=865337439]
 layout_mode = 2
-theme_override_constants/separation = 30
+theme_override_constants/separation = 18
 
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1214384768]
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=566069290]
 layout_mode = 2
-theme_override_font_sizes/font_size = 64
-text = "AARENA"
+theme_type_variation = &"TitleLabel"
+text = "ARENA SURVIVOR"
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=543846057]
-custom_minimum_size = Vector2(200, 60)
+[node name="Subtitle" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1771966948]
 layout_mode = 2
+theme_type_variation = &"HudLabel"
+text = "Survive the waves. Pick your upgrades."
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="CenterContainer/VBoxContainer" unique_id=2037729750]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1889199515]
+custom_minimum_size = Vector2(320, 70)
+layout_mode = 2
+size_flags_horizontal = 4
 text = "START"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=846186323]
+custom_minimum_size = Vector2(320, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "QUIT"
+
+[node name="BestLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1067880]
+layout_mode = 2
+theme_type_variation = &"HudLabel"
+horizontal_alignment = 1
+
+[node name="Controls" type="Label" parent="." unique_id=823044890]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -60.0
+offset_right = 400.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"HudLabel"
+text = "WASD move   Mouse aim and shoot   Shift dash   Esc pause"
+horizontal_alignment = 1

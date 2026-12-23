@@ -5,5 +5,10 @@ extends CanvasLayer
 @onready var spawner = $"../Spawner"
 
 
+func _ready() -> void:
+	label.theme_type_variation = &"HudLabel"
+	label.position = Vector2(20, 12)
+
+
 func _process(_delta: float) -> void:
-	label.text = "Health: %d   Wave: %d" % [player.health, spawner.wave]
+	label.text = "Health: %d/%d   Wave: %d   Score: %d" % [player.health, player.max_health, spawner.wave, player.score]

@@ -15,13 +15,21 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Arena Survivor"
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="uid://ncfguaq2d2bh"
 config/features=PackedStringArray("4.8")
+
+[autoload]
+
+GameAudio="*res://scripts/game_audio.gd"
 
 [display]
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
+
+[gui]
+
+theme/custom="res://assets/ui_theme.tres"
 
 [input]
 
@@ -158,3 +166,7 @@ dash={
 3d_physics/layer_1="world"
 3d_physics/layer_2="player"
 3d_physics/layer_3="enemy"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
