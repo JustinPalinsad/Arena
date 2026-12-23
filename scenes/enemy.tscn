@@ -15,4 +15,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41186404, -0.11060065)
 shape = SubResource("BoxShape3D_gerjw")
 
 [node name="craft_cargoA2" parent="." unique_id=2104629360 instance=ExtResource("2_md0e3")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.9713633, 0.002785325, 1.546002)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0286367, 0.002785325, -1.453998)
